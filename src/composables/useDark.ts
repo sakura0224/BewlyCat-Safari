@@ -256,6 +256,7 @@ function createDarkState(): DarkState {
       if (lastDarkModeBaseColor === newColor) return
 
       lastDarkModeBaseColor = newColor
+      updateSafariCommentTheme(hasAppliedHostDark)
       // 触发全局基准颜色变化事件
       window.dispatchEvent(new CustomEvent(DARK_MODE_BASE_COLOR_CHANGE, { detail: newColor }))
     },
@@ -307,7 +308,7 @@ function createDarkState(): DarkState {
     if (isBilibiliWebUrl(currentUrl.value) && isThemeManagedPage.value) {
       syncBilibiliTheme(isDark.value, !isSelectiveDark)
     }
-    updateSafariCommentTheme(isDark.value)
+    updateSafariCommentTheme(hasAppliedHostDark)
 
     // 统一剥离 B 站原生的 bili_dark：深色页使用插件自身 .dark（避免 #991 纹理遮罩），
     // 独立浅色页也需防止原站按旧的 theme_style=dark cookie 重新挂上 bili_dark。

@@ -6,6 +6,7 @@ import Button from '~/components/Button.vue'
 import Dialog from '~/components/Dialog.vue'
 import { useSettingsCloudSyncPreference } from '~/composables/useSettingsCloudSyncPreference'
 import { sendMessage } from '~/utils/messaging'
+import { supportsBrowserSettingsSync } from '~/utils/safariRuntime'
 import type {
   SettingsCloudSyncEnableResponse,
   SettingsCloudSyncStatus,
@@ -19,7 +20,10 @@ import SettingsItemGroup from '../components/SettingsItemGroup.vue'
 import SettingsSwitch from '../components/SettingsSwitch.vue'
 import Maintenance from './Maintenance.vue'
 
-const settingsCloudSyncPreference = useSettingsCloudSyncPreference()
+const showSettingsCloudSync = supportsBrowserSettingsSync()
+const settingsCloudSyncPreference = showSettingsCloudSync
+  ? useSettingsCloudSyncPreference()
+  : ref(false)
 const showSyncConflictDialog = ref(false)
 const isSyncToggling = ref(false)
 // The switch stays visually checked while the direction dialog is open because
@@ -126,7 +130,7 @@ function handleSyncDialogClose() {
 
 <template>
   <div>
-    <SettingsItemGroup :title="$t('settings.group_settings_sync')">
+    <SettingsItemGroup v-if="showSettingsCloudSync" :title="$t('settings.group_settings_sync')">
       <SettingsSwitch
         :title="$t('settings.enable_settings_sync')"
         :desc="$t('settings.enable_settings_sync_desc')"
