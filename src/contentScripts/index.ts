@@ -123,6 +123,7 @@ import {
   syncRandomPlayUI,
 } from '~/utils/randomPlay'
 import { markContentScriptHealthy } from '~/utils/refreshPrompt'
+import { updateSafariCommentTheme } from '~/utils/safariCommentTheme'
 import {
   getPluginSearchResultsUrl,
   navigateToPluginSearchResultsInPlace,
@@ -2578,6 +2579,8 @@ if (isElectronEnv) {
       } = event.data
 
       if (type === IFRAME_DARK_MODE_CHANGE) {
+        if (typeof isDark !== 'boolean') return
+
         // 视频播放页开启独立主题时，优先遵循视频页自身设置，不被父窗口覆盖。
         if (hasVideoPageThemeOverride()) return
 
@@ -2615,6 +2618,8 @@ if (isElectronEnv) {
             document.body?.classList.remove('dark')
           }
         }
+
+        updateSafariCommentTheme(isDark && !isSelectiveDark)
       } else if (type === IFRAME_TOP_BAR_CHANGE) {
         if (typeof useOriginalBilibiliTopBar !== 'boolean') return
 

@@ -1,5 +1,6 @@
 import type { Settings } from '~/logic'
 import { shouldShowBewlyTopBar } from '~/utils/bilibiliTopBar'
+import { supportsBrowserSettingsSync } from '~/utils/safariRuntime'
 
 import { MenuType } from './types'
 
@@ -1209,8 +1210,9 @@ const baseSettingsSearchEntries: SettingsSearchEntry[] = [
   ),
 
   ...createEntries(dataRoute, [
-    'settings.group_settings_sync',
-    'settings.enable_settings_sync',
+    ...(supportsBrowserSettingsSync()
+      ? ['settings.group_settings_sync', 'settings.enable_settings_sync']
+      : []),
     'settings.maintenance.backup_title',
     'settings.import_settings',
     'settings.export_settings',
